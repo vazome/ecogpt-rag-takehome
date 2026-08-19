@@ -15,12 +15,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.embeddings import to_pgvector_literal  # noqa: E402
 
 TOPICS = [
-    "billing", "authentication", "networking", "deployment", "monitoring",
-    "storage", "search", "caching", "security", "onboarding",
+    "billing",
+    "authentication",
+    "networking",
+    "deployment",
+    "monitoring",
+    "storage",
+    "search",
+    "caching",
+    "security",
+    "onboarding",
 ]
 SUBTOPICS = [
-    "configuration", "troubleshooting", "best practices", "migration",
-    "performance", "error handling", "setup", "integration",
+    "configuration",
+    "troubleshooting",
+    "best practices",
+    "migration",
+    "performance",
+    "error handling",
+    "setup",
+    "integration",
 ]
 
 
@@ -47,7 +61,7 @@ def generate_chunks(count: int) -> list[str]:
     return chunks
 
 
-async def main():
+async def main() -> None:
     """Seeds the local database with synthetic document chunks for development and testing.
 
     Clears any existing rows first, so this is safe to re-run after a fresh

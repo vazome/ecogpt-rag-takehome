@@ -19,7 +19,7 @@ async def one_request(client: httpx.AsyncClient) -> bool:
         return False
 
 
-async def main():
+async def main() -> None:
     # httpx.AsyncClient defaults to max_connections=100, which would cap this
     # test's own concurrency below 200 and confound the measurement with the
     # test client's limits rather than only the server's. Raise it so the
