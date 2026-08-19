@@ -1,0 +1,35 @@
+[project]
+name = "ecogpt-rag"
+version = "0.0.1"
+description = "Homework task"
+readme = "README.md"
+requires-python = ">=3.9"
+# I see requirements.txt redundant in this case
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "asyncpg>=0.29",
+    "httpx>=0.27",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+]
+
+# In case of serious development we would separate dependencies by groups
+[dependency-groups]
+dev = []
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint] #ANN101 is deprecated, keeping for backwards compatibility, because it does not generate error calls
+select = ["E", "F", "W", "I", "UP", "ANN001", "ANN201"]
+ignore = ["ANN101"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

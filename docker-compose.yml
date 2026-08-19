@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ragdb
+    ports:
+      - "5432:5432"
+    volumes:
+      # Runs once, only on first container creation with an empty data volume.
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+    # Lets `docker compose up -d --wait` block until Postgres (and init.sql) are ready.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
