@@ -14,6 +14,7 @@ query_vector = await embed_query(q)
 async with pool.acquire() as conn:
 ```
 Measurements:
+
 ![alt text](img/image.png)
 
 **What else you considered and why you rejected it (1-3 sentences):**
