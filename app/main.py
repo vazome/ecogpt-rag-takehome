@@ -10,8 +10,8 @@ app = FastAPI()
 async def search(q: str):
     """Returns the top-5 document chunks most similar to the query, by vector distance."""
     pool = await get_pool()
+    query_vector = await embed_query(q)  # moved outside of conn
     async with pool.acquire() as conn:
-        query_vector = await embed_query(q)
         rows = await conn.fetch(
             "SELECT id, content, embedding <-> $1::vector AS distance "
             "FROM chunks ORDER BY distance LIMIT 5",

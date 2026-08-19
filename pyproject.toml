@@ -4,7 +4,7 @@ version = "0.0.1"
 description = "Homework task"
 readme = "README.md"
 requires-python = ">=3.9"
-# I see requirements.txt redundant in this case
+# I see requirements.txt redundant in this case, I use uv
 dependencies = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",
