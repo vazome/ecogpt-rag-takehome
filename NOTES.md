@@ -27,7 +27,7 @@ Measurements:
 
 **What else you considered and why you rejected it (1-3 sentences):**
 
-The `gather` does not work, because `conn.fetch` depends on `embed_query` we can't parallel them. Inlining `embed_query` inside the `conn.fetch` will produce the same result because it is still withing the connection.
+The `gather` does not work, because `conn.fetch` depends on `embed_query` we can't parallel them. Inlining `embed_query` inside the `conn.fetch` will produce the same result because it is still within the connection. Bumping `max_size` only hides the symptom and does not scale well we will hit end-service limit sooner.
 
 
 ## Task 2: Reranking

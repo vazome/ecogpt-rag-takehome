@@ -23,7 +23,7 @@ dev = []
 target-version = "py39"
 line-length = 100
 
-[tool.ruff.lint] #ANN101 is deprecated, keeping for backwards compatibility, because it does not generate error calls
+[tool.ruff.lint] #ANN101 was removed from ruff, left as provided
 select = ["E", "F", "W", "I", "UP", "ANN001", "ANN201"]
 ignore = ["ANN101"]
 
